@@ -1,0 +1,130 @@
+/* SECTION */
+
+.section-gray {    
+	background: #E5E5E5;    
+	padding: 60px 0 30px;
+}
+
+/* CARD */
+.card {    
+	display: inline-block;    
+	position: relative;    
+	width: 100%;    
+	margin-bottom: 30px;    
+	border-radius: 6px;    
+	color: rgba(0, 0, 0, 0.87);    
+	background: #fff;    
+	box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14),                
+		    0 3px 1px -2px rgba(0, 0, 0, 0.2),                
+		    0 1px 5px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* CARD IMAGE */
+.card .card-image {    
+	height: 60%;    
+	position: relative;    
+	overflow: hidden;    
+	margin: -30px 15px 0;    
+	border-radius: 6px;    
+	box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.56),                
+		    0 4px 25px 0 rgba(0, 0, 0, 0.12),                
+		    0 8px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+.card .card-image img {    
+	width: 100%;    
+	height: 100%;    
+	border-radius: 6px;    
+	pointer-events: none;
+}
+
+.card img {    
+	width: 100%;    
+	height: auto;
+}
+
+.img-raised {    
+	box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.56),                
+	0 4px 25px 0 rgba(0, 0, 0, 0.12),                
+	0 8px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* CARD BLOG */
+.card-blog {    
+	margin-top: 30px;
+}
+
+.card-blog .card-caption {    
+	margin-top: 5px;
+}
+
+/* CARD CONTENT */
+.card .table {    
+	padding: 15px 30px;    
+	margin-bottom: 0;
+}
+
+/* CATEGORY */
+.category {    
+	position: relative;    
+	line-height: 0;    
+	margin: 15px 0;
+}
+
+/* TEXT COLORS */
+.text-info {    
+	color: #00bcd4;
+}
+	
+.text-danger {    
+	color: #f44336;
+}
+
+.text-success {    
+	color: #4caf50;
+}
+
+/* CARD TITLE */
+.card-caption,
+.card-caption a {    
+	color: #333;    
+	text-decoration: none;
+}
+
+.card-caption {    
+	font-weight: 700;    
+		font-family: "Roboto Slab", "Times New Roman", serif;
+}
+
+/* CARD DESCRIPTION */
+.card-description {    
+	color: #888;
+}
+
+h3 {    
+	font-size: 1.825em;    
+	line-height: 1.4em;    
+	margin: 30px 0;    
+	font-weight: 700;    
+	font-family: "Roboto Slab", "Times New Roman", serif;    
+	text-align: center;
+}
+	
+p {    
+	color: #3C4857;
+}
+
+a {    
+	color: #e67802;    
+	text-decoration: none;
+}
+
+a:hover {    
+	color: #9c27b0;    
+	text-decoration: none;
+}
+
+.section-black {
+  /* Noir avec 50 % d'opacité */
+  background-color: rgba(0, 0, 0, 0.5);
+}
