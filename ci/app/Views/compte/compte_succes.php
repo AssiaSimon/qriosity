@@ -2,12 +2,14 @@
      <div class="container-fluid px-5 py-5">
         <div class="row justify-content-center">
 
-            <!-- Affichage amélioré par CHAT GPT -->
+            <!-- Affichage amélioré par CHAT GPT le 29/11/26 -->
             <div class="col-md-8 col-lg-6">
 
                 <div class="card shadow border-0 rounded-4">
 
                     <div class="card-body text-center p-5">
+
+                        <?php if($reussi != false): ?>
 
                         <!-- Icône de réussite -->
                         <div class="mb-4">
@@ -48,6 +50,23 @@
                             </p>
 
                         </div>
+
+                        <?php else: ?>
+
+                            <div class="alert alert-danger rounded-3 p-4 text-center">
+                                <!-- Icône d'échec' -->
+                                <div class="mb-4">
+                                    <i class="bi bi-x-circle-fill text-danger fs-1 mb-3"
+                                    style="font-size: 2rem;"></i>
+                                </div>
+                                <h5 class="mb-3"><?= esc($erreur) ?></h5>
+                                <p class="mb-0">
+                                    Attention : Le compte existe déjà !
+                                </p>
+                            </div>
+
+                        <?php endif; ?>
+
                     </div>
 
                 </div>

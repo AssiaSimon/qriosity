@@ -12,7 +12,7 @@
         public function afficher()
         {
   
-            $data['titre'] = 'Galéries';
+            $data['titre'] = 'Exposant';
             $data['exposants'] = $this->model->get_all_exposants(); 
 
             return view('templates/haut', $data)
@@ -23,11 +23,11 @@
         public function afficher1($code)
         {
   
-            $data['titre'] = 'Code de l\'oeuvre : ' . $code;
-            $data['oeuvre'] = $this->model->get_oeuvre($code);
+            $data['titre'] = 'Code de l\'exposant : ' . $code;
+            $data['exposant'] = $this->model->get_exposant($code);
 
             return view('templates/haut', $data)
-                . view('affichage_oeuvre')
+                . view('affichage_exposant')
                 . view('templates/bas');
             
         }

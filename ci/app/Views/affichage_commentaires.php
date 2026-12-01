@@ -2,7 +2,7 @@
   <!-- Presentation Start -->
     <div class="container-fluid p-5 bg-dark">
 
-      <!-- Titre amélioré par CHAT GPT -->   
+      <!-- Titre amélioré par CHAT GPT le 29/11/26 -->   
 	    <div class="text-center mb-5">
     		<h1 class="display-3 fw-bold text-secondary mb-3">
         		<?php echo $titre; ?>
@@ -12,9 +12,8 @@
     		</p>
     		<div class="mx-auto bg-primary rounded" style="height: 4px; width: 80px;"></div>
 	    </div>
-      <!-- Titre amélioré par CHAT GPT -->  
 
-    <!-- Bouton -->
+    <!-- Bouton  amélioré par CHAT GPT le 29/11/26 -->
     <div class="text-center mb-5">
       <a href="https://obiwan.univ-brest.fr/~e21811674/index.php/livreor/ajouter"
         class="btn btn-primary btn-lg rounded-pill px-5 shadow">
@@ -22,9 +21,10 @@
       </a>
     </div>
 
+      <!-- div améliorée par CHAT GPT le 29/11/26 -->
       <div class="col-sm-9 container-fluid bg-light px-0 shadow-sm rounded-4 mb-4">
         <br \><br \>
-<?php
+<?php 
    if (! empty($comment) && is_array($comment))
   {
 

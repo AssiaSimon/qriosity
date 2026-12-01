@@ -16,8 +16,8 @@
           </svg>
 
           <?php
-          // Insertion réussie car variable existe 
             if($com_recupere != NULL){
+                // Insertion réussie car variable existe 
                 echo '<div class="alert alert-success align-items-start" role="alert">
                         <h4 class="alert-heading">
                           <svg class="bi flex-shrink-0 me-2" width="16" height="16" role="img" aria-label="Success"><use xlink:href="#check-circle-fill"/></svg>
@@ -34,20 +34,7 @@
                       class="btn btn-success btn-sm w-100 mt-2">
                         Retour au formulaire       
                       </a>';
-            
-            }else if($ticket == NULL){
-              // Ticket invalide ou erroné 
-                echo '<div class="alert alert-danger d-flex align-items-center mb-1" role="alert">
-                        <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
-                        <div>
-                          ' . $ticket_invalide  . 
-                        '</div>
-                      </div>'; 
-                      echo '<a href="https://obiwan.univ-brest.fr/~e21811674/index.php/livreor/ajouter"       
-                      class="btn btn-danger btn-sm w-100 mt-2">
-                        Retour au formulaire       
-                      </a>';
-            } else{
+            } else if($valid == true && $ticket != NULL){
               // Durée de 3h écoulé
                 echo '<div class="alert alert-danger d-flex align-items-center" role="alert">
                         <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
@@ -59,7 +46,20 @@
                       class="btn btn-danger btn-sm w-100 mt-2">
                         Retour au formulaire       
                       </a>';
-            }
+            }else if ($ticket == NULL){
+              // Ticket invalide ou erroné 
+                echo '<div class="alert alert-danger d-flex align-items-center mb-1" role="alert">
+                        <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+                        <div>
+                          ' . $ticket_invalide  . 
+                        '</div>
+                      </div>'; 
+                      echo '<a href="https://obiwan.univ-brest.fr/~e21811674/index.php/livreor/ajouter"       
+                      class="btn btn-danger btn-sm w-100 mt-2">
+                        Retour au formulaire        
+                      </a>';
+            } 
+
           ?>
       </div>
     </div>

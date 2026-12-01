@@ -16,6 +16,7 @@
                         echo form_open('/livreor/ajouter'); ?>
                         <?= csrf_field() ?>
 
+                        <!-- Amélioré par CHAT GPT le 29/11/26 -->
                         <div class="row g-3">
                             <div class="col-6">
                                 <input type="text" name ="codeVisiteur" class="form-control bg-white border-0 px-4" placeholder="Matricule du visiteur" style="height: 55px;">
@@ -42,12 +43,12 @@
                                 </span>
                             </div>
 
-                            <!-- Ligne horizontale générée par Chat GPT -->
+                            <!-- Ligne horizontale générée par Chat GPT le 29/11/26 -->
                             <div class="d-flex align-items-center w-100">  
                                 <span class="text-white">Facultatifs</span>     
                                 <span style="flex-grow: 1; border-top: 1px solid white; margin-left: 10px;"></span> 
                             </div>
-                            <!-- Ligne horizontale générée par Chat GPT -->
+                            <!-- Ligne horizontale générée par Chat GPT le 29/11/26 -->
 
 
                             <div class="col-6">

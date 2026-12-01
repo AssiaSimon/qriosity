@@ -25,6 +25,7 @@
   
             $data['titre'] = 'Code de l\'oeuvre : ' . $code;
             $data['oeuvre'] = $this->model->get_oeuvre($code);
+            $data['exposants'] = $this->model->get_lien_exposants($code); 
 
             return view('templates/haut', $data)
                 . view('affichage_oeuvre')

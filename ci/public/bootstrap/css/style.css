@@ -279,3 +279,169 @@ h6,
 .shadow-orange {
     box-shadow: 0 4px 12px rgba(255, 140, 0, 0.45) !important;
 }
+
+/* Amélioration du bouton par CHAT GPT */
+.btn-outline-orange {
+    color: #ff6600 !important;
+    border: 1px solid #ff6600 !important;
+    background-color: transparent !important;
+    padding: 8px 25px;
+}
+
+.btn-outline-orange:hover,
+.btn-outline-orange:focus,
+.btn-outline-orange:active {
+    color: #ff6600 !important;
+    border-color: #ff6600 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.img-exp{
+    max-width: 400px;
+    max-height: 400px;
+}
+
+/* Liens des exposants */
+.exposant-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
+/* Cartes */
+.exposant-card {
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Effet au survol */
+.exposant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Images : taille identique */
+.exposant-card .exposant-img {
+    display: block;
+    width: 100% !important;
+    height: 280px !important;
+    min-height: 280px;
+    max-height: 280px;
+    object-fit: cover !important;
+    object-position: center;
+}
+
+/* Adaptation mobile */
+@media (max-width: 576px) {
+    .exposant-card .exposant-img {
+        height: 230px !important;
+        min-height: 230px;
+        max-height: 230px;
+    }
+}
+
+/* Titres */
+.exposant-card .card-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.category {
+    position: static !important;
+    display: block;
+    line-height: 1.5;
+    height: auto;
+    overflow-wrap: break-word;
+    margin-bottom: 10px;
+}
+
+.auteurs {
+    font-weight: 900 !important;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-responsive table {
+    width: 100%;
+    min-width: 750px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .table-responsive table {
+        min-width: 750px;
+    }
+}
+
+/* Adaptation de la page de gestion des comptes */
+@media screen and (max-width: 768px) {
+
+    /* Réduire les marges extérieures */
+    .container-fluid.px-3 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    /* Bloc blanc */
+    .row.justify-content-center > .col-12 {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    /* Réduire les marges internes */
+    .shadow.p-3.bg-white {
+        padding: 10px !important;
+    }
+
+    /* Titre de la page */
+    h1.h3 {
+        font-size: 1.4rem;
+        overflow-wrap: break-word;
+    }
+
+    /* Nombre de comptes */
+    h5.text-info {
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    /* Bouton Ajouter */
+    .btn-primary {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    /* Tableau */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-responsive table {
+        min-width: 750px;
+    }
+
+    /* Taille du texte dans le tableau */
+    .table th,
+    .table td {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+}

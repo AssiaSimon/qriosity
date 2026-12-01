@@ -21,17 +21,21 @@
         
         /******************* COMPTE(S) *******************/
 
-        // Fonction qui récupère tous les pseudos des comptes 
+        // Fonction qui récupère tous les pseudos des comptes et leur profils
+        // ordonnées par leur validité 
         public function get_all_compte()
         {
-            $resultat = $this->db->query("SELECT com_pseudo FROM t_compte_com;");
+            $resultat = $this->db->query("SELECT * FROM t_compte_com
+                                          LEFT JOIN t_profil_pro USING(com_id)
+                                          ORDER BY(pro_active = 'A') DESC;");
             return $resultat->getResultArray();
         }
 
         // Fonction qui compte le nombre de comptes qui existe dans l'application QRiosity
         public function get_compte_nbr()
         {
-            $resultat = $this->db->query("SELECT COUNT(com_pseudo) As nombre FROM t_compte_com;");
+            $resultat = $this->db->query("SELECT COUNT(com_pseudo) As nombre 
+                                          FROM t_compte_com;");
             //$ligne = $resultat->getRow(); 
             //return $ligne->nombre;
 
@@ -40,18 +44,88 @@
 
         // Fonction qui ajoute un compte à la base de données une fois que le mot de passe
         // saisi par l'utilisateur a été salé et haché
+        // retourne false si le compte existe déjà 
         public function set_compte($saisie)
         {
             //Récuparation (+ traitement si nécessaire) des données du formulaire
             $login=$saisie['pseudo'];
             $mot_de_passe=$saisie['mdp'];
 
+            // hachage et salage du mot de passe avec un trigger
+            // $salt = "OnRajouteDuSelPourAllongerleMDP123!!45678__INSERT";
+            // $mdp_hache = hash('sha256', $salt.$mot_de_passe);
+            
+            $sql1="SELECT com_pseudo 
+                    FROM t_compte_com
+                    WHERE com_pseudo = ?; "; 
+
+            $resultat = $this->db->query($sql1, [$login]); 
+
+            // si le compte n'existe pas 
+            if($resultat->getNumRows() == 0){
+                $sql="INSERT INTO t_compte_com VALUES(NULL,?,?);";
+                return $this->db->query($sql, [$login, $mot_de_passe]);
+            }else{
+                return false; 
+            }
+        }
+
+        // Fonction qui permet de connecter un utilisateur à son compte en
+        // comparant son pseudo et mot de passe avec ceux enregistrés dans la
+        // base de données et renvoie un booléen pour indiquer si la connexion 
+        // a réussi ou pas 
+        public function connect_compte($user,$pass)
+        {
+            // ignorer les espaces vides avant et après 
+            $trim_user = trim($user, " "); 
+            $trim_pass = trim($pass, " "); 
+
             // hachage et salage du mot de passe
             $salt = "OnRajouteDuSelPourAllongerleMDP123!!45678__INSERT";
-            $mdp_hache = hash('sha256', $salt.$mot_de_passe);
+            $mdp_hache = hash('sha256', $salt.$trim_pass);
+
+            $sql="SELECT com_pseudo,com_mdp
+                  FROM t_compte_com
+                  WHERE com_pseudo=?
+                  AND com_mdp= ?;";
             
-            $sql="INSERT INTO t_compte_com VALUES(NULL,?,?);";
-            return $this->db->query($sql, [$login, $mdp_hache]);
+            $resultat=$this->db->query($sql, [$trim_user, $mdp_hache]);
+            
+            if($resultat->getNumRows() > 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /******************* PROFIL(S) *******************/
+
+        // Fonction qui récupère le role d'un profil à partir du pseudo passé en paramètre 
+        public function get_profil_role($pseudo)
+        {
+            $sql= "SELECT *
+                   FROM t_profil_pro
+                   RIGHT JOIN t_compte_com USING(com_id)
+                   WHERE com_pseudo = ?;"; 
+
+            $resultat=$this->db->query($sql, [$pseudo]);
+            return $resultat->getRow(); 
+        }
+
+        // Fonction qui permet de désactiver un profil identifié 
+        // par son id récupéré en paramètre seulement s'il est activé
+        // ou de l'activer sinon en appelant une procedure 
+        public function update_etat_profil($id)
+        {
+            // appel de la procedure d'activation / desactivation 
+            // d'un profil
+            $sql="CALL modifier_etat(?);";
+            
+            return $this->db->query($sql, [$id]);
+
         }
 
         /******************* ACTUALITE(S) *******************/
@@ -103,7 +177,8 @@
             $requete="SELECT * FROM t_commentaire_cmt
                       JOIN t_ticket_tkt USING(tkt_id)
                       JOIN t_visiteur_vis USING(vis_id)
-                      WHERE cmt_validite = 'P';";
+                      WHERE cmt_validite = 'P'
+                      ORDER BY cmt_date DESC;";
 
             $resultat = $this->db->query($requete);
             return $resultat->getResultArray();
@@ -114,7 +189,8 @@
         // données ou pas 
         public function get_commentaire($matricule)
         {
-            $requete="SELECT cmt_comment FROM t_commentaire_cmt
+            $requete="SELECT cmt_comment 
+                      FROM t_commentaire_cmt
                       JOIN t_ticket_tkt USING(tkt_id)
                       JOIN t_visiteur_vis USING(vis_id)
                       WHERE cmt_validite = 'P'
@@ -177,7 +253,8 @@
         public function get_oeuvre($code)
         {
             $requete="SELECT DISTINCT(ovr_intitule), ovr_id, ovr_code, 
-                             ovr_img, ovr_txt, liste_nomPrenom(ovr_id) 
+                             ovr_img, ovr_txt, ovr_date,
+                             liste_nomPrenom(ovr_id) 
                              As exposants, liste_langues(ovr_id) As langues
 	                    FROM t_oeuvre_ovr
                         WHERE ovr_code= ?;";
@@ -186,7 +263,6 @@
             return $resultat->getRow();
 
         }
-
 
         /******************* TICKET(S) *******************/
 
@@ -202,6 +278,141 @@
             return $resultat->getRow();
             
         }
+
+        // Fonction qui récupère tous les tickets et leur informations (sur le visituer 
+        // et/ou commenstaire s'il en a) grace à un appel d'une VIEW qui récoupe toutes 
+        // les informations concernant les tickets 
+        public function get_all_tickets()
+        {
+            // appel de la précedure de récupération des informations des tickets
+            $sql2="SELECT * FROM DONNEES_VISITEURS
+                   ORDER BY tkt_date DESC;";
+
+            $resultat = $this->db->query($sql2);
+            return $resultat->getResultArray();
+        }
+
+        // Fonction qui génère un ticket par l'organisateur identifié par son 
+        // id récupéré en paramètre et fait appel à la précedure de création 
+        // de tickets qui fait appel à 2 autres fonctions pour générer le matricule 
+        // visiteur et le mot de passe du ticket et à un trigger qui s'assure de 
+        // l'unicité de ses 2 colonnes dans la base de données
+        public function make_tickets($id)
+        {
+            // appel de la précedure de création de tickets
+            $sql2="CALL add_ticket(?)";
+
+            return $this->db->query($sql2, [$id]);
+        }
+
+        // Fonction qui permet de supprimer un ticket et les données de ce 
+        // ticket grâce à son identifiant passé en paramètre 
+        public function delete_ticket($id)
+        {
+            // supprimer le commentaire
+            $sql = "DELETE FROM t_commentaire_cmt
+	                WHERE tkt_id = ?;"; 
+            
+            $this->db->query($sql, [$id]);
+
+            // supprimer le ticket
+            $sql1 = "DELETE FROM t_ticket_tkt
+	                WHERE tkt_id = ?;"; 
+            
+            return $this->db->query($sql1, [$id]);
+        }
+
+        // Fonction qui permet d'indiquer si un ticket, identifié par le code du 
+        // visiteur passé en paramètre, est encore valide dans le délai de 3 heures
+        // retourne 1 si TRUE
+        //          0 si FALSE 
+        public function valid_ticket($codeVisiteur){
+
+            // modére le ticket pour le rendre inutilisable
+            $sql = "SELECT ticket_valide(?);"; 
+
+            return $this->db->query($sql, [$codeVisiteur]);
+        }
+
+        // Fonction qui retourne le nombre de ticket associé à un visiteur
+        // s'il existe dans la base de données sinon retourne 0
+        public function nombre_ticket($id_tkt){
+
+            // donne le nombre de ticket associé à un visiteur
+            $sql2 = "SELECT nombre_ticket(?) As nbr";
+
+            $result= $this->db->query($sql2, [$id_tkt]);
+            return $result->getRow(); 
+
+        }
+
+
+        /******************* VISITEUR(S) *******************/
+
+        // Fonction qui retourne l'identifiant du visiteur associé à un ticket
+        // grâce à l'identifiant du ticket passé en paramètre 
+        public function get_visiteur($id){
+
+            // donne le nombre de ticket associé à un visiteur
+            $sql2 = "SELECT vis_id FROM t_ticket_tkt
+                     WHERE tkt_id = ?; ";
+
+            $result= $this->db->query($sql2, [$id]);
+
+                echo '<pre>';
+    var_dump($result->getResult());
+    echo '</pre>';
+    
+            return $result->getRow(); 
+        }
+
+        // Fonction qui supprime un visiteur identifié par son id passé en paramètre
+        public function delete_visiteur($id_vis){
+
+            // supprime un visiteur
+            $sql2 = "DELETE FROM t_visiteur_vis
+                     WHERE vis_id = ?; ";
+
+            return $this->db->query($sql2, [$id_vis]);
+        }
+
+
+        /******************* EXPOSANT(S) *******************/
+
+        // Fonction qui récupère les information d'un exposant identifiée avec le 
+        // code unique de l'exposant passé en paramètre $code 
+        public function get_exposant($code)
+        {
+            $requete="SELECT * FROM t_exposant_exp
+                      WHERE exp_code = ?;" ;
+                      
+            $resultat = $this->db->query($requete, [$code]);;
+            return $resultat->getRow();
+
+        }
+
+        // Fonction qui récupère tous les exposants de la base de données 
+        public function get_all_exposants()
+        {
+            $sql2="SELECT * FROM t_exposant_exp;";
+
+            $resultat = $this->db->query($sql2);
+            return $resultat->getResultArray();
+        }
+
+        // Fonction qui récupère le lien de ou des exposants d'une oeuvre
+        // grâce à un code unique de l'oeuvre passé en paramètre et fait 
+        // appel à une view créée pour récupérer tous les liens
+        public function get_lien_exposants($codeOvr)
+        {
+            // appel à une view créée pour récupérer tous les liens
+            $sql2="SELECT * FROM LIEN_EXPOSANTS
+                   WHERE ovr_code = ?; ";
+
+            $resultat = $this->db->query($sql2, [$codeOvr]);
+            return $resultat->getResultArray();
+        }
+
 
     }
 

@@ -7,7 +7,8 @@
         public function afficher()
         {
             return view('templates/haut_admin')
-                . view('affichage_admin')
+                . view('menu_administrateur')
+                . view('admin_accueil')
                 . view('templates/bas_admin');
         }
     }

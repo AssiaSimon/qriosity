@@ -13,7 +13,7 @@
                         <?= session()->getFlashdata('error') ?>
                             <div class="input-group blmd-form">
                                 <div class="blmd-line">
-                                    <input type="text" name="pseudo" autocomplete="off" id="username" class="form-control">
+                                    <input type="email" name="pseudo" autocomplete="off" id="username" class="form-control">
                                     <label  for="pseudo" class="blmd-label">Pseudo</label>
                                     <br \>
                                     <span class="text-danger">
@@ -33,7 +33,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 text-center">
-                            <button type="submit" name="submit" class="btn btn-blmd ripple-effect btn-success btn-lg btn-block"
+                            <button type="submit" name="submit" class="btn btn-blmd ripple-effect btn-primary btn-lg btn-block"
                             value="Créer un nouveau compte">Créer un nouveau compte</button>
                         </div>
                         <br/>

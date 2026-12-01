@@ -82,14 +82,17 @@
                 
                 // La validation du formulaire a réussi, traitement du formulaire
                 
-                $recuperation = $this->validator->getValidated();
+                $recuperation = $this->validator->getValidated(); 
                 $this->model->set_commentaire($recuperation);
                 
                 $data['le_commentaire']=$recuperation['commentaire'];
                 $data['le_message']="Ajouté par : \n";
                 $data['le_mail_vist']=$recuperation['email'];
                 $data['com_recupere']= $this->model->get_commentaire($recuperation['codeVisiteur']); 
+                
+                $data['valid']= $this->model->valid_ticket($recuperation['codeVisiteur']);
                 $data['message_erreur'] = 'Délai des 3 heures de visite dépassé !'; 
+                
                 $data['ticket'] = $this->model->get_ticket($recuperation['codeVisiteur']); 
                 $data['ticket_invalide'] = 'Le ticket est erronée ou invalide !'; 
                 
