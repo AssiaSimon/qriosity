@@ -19,7 +19,7 @@
                 <?php echo form_open('/compte/connecter'); ?>
                 <?= csrf_field() ?>
 
-                    <!-- Amélioré par CHAT GPT -->
+                    <!-- Style amélioré par CHAT GPT le 29/11/26 -->
                     <div class="row g-3">
                         <div class="col-12">
                             <input type="text" name ="pseudo" class="form-control px-4" 
@@ -29,7 +29,7 @@
                             </span>
                         </div>
                         <div class="col-12">
-                            <input type="password" name ="mdp" class="form-control px-4" 
+                            <input type="text" name ="mdp" class="form-control px-4" 
                                 placeholder="Mot de passe" style="height: 55px;">
                             <span class="text-danger">
                                 <?= validation_show_error('mdp') ?>

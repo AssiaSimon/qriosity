@@ -23,7 +23,7 @@
                             </div>
                             <div class="input-group blmd-form">
                                 <div class="blmd-line">
-                                    <input type="password" name="mdp" autocomplete="off" id="password" class="form-control">
+                                    <input type="text" name="mdp" autocomplete="off" id="password" class="form-control">
                                     <label  for="mdp" class="blmd-label">Mot de passe</label>
                                     <br \>
                                     <span class="text-danger">
